@@ -1,0 +1,16 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: |
+          if [ -f Hamza_Office_Android_Project.zip ]; then unzip -o Hamza_Office_Android_Project.zip; cd HamzaOffice; fi
+          gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with: { name: HamzaOffice-APK, path: '**/outputs/apk/debug/*.apk' }
